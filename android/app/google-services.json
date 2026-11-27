@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1026721867988",
+    "project_id": "aistudymate-dbb27",
+    "storage_bucket": "aistudymate-dbb27.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1026721867988:android:c010331b6c5dbef7ccb341",
+        "android_client_info": {
+          "package_name": "com.studygenieai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDmLjlemzrLJNtpiyOS3N3bccC2p-qqW48"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

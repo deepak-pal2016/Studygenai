@@ -1,0 +1,12 @@
+export type AuthStackProps = {
+  Login: undefined;
+  Splash:undefined;
+  Onboarding:undefined;
+  Register:undefined;
+};
+
+export type HomeStackProps = {
+  Dashboard:undefined;
+  
+
+}

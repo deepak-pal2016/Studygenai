@@ -1,45 +1,34 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
-
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
-
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
-  return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
+import 'react-native-gesture-handler';
+import { NavigationContainer } from '@react-navigation/native';
+import { FC } from 'react';
+import { StyleSheet } from 'react-native';
+import Routes from './src/routes/index';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Provider as PaperProvider } from 'react-native-paper';
+import Toast from 'react-native-toast-message';
+import React from 'react';
+import { UserDataContextProvider } from './src/context/userDataContext';
 
 const styles = StyleSheet.create({
-  container: {
+  root: {
     flex: 1,
   },
 });
+
+const App: FC = () => {
+  return (
+    <GestureHandlerRootView style={styles.root}>
+      <UserDataContextProvider>
+        <PaperProvider>
+          <SafeAreaView style={{ flex: 1 }}>
+              <Routes />
+            <Toast />
+          </SafeAreaView>
+        </PaperProvider>
+      </UserDataContextProvider>
+    </GestureHandlerRootView>
+  );
+};
 
 export default App;
