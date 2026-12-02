@@ -1,21 +1,13 @@
-import React, { FC, useContext, useEffect, useState } from 'react';
+import React, { FC, useContext, useState } from 'react';
 import {
   View,
   Image,
-  StyleSheet,
-  Text,
   TouchableOpacity,
   Pressable,
   ScrollView,
 } from 'react-native';
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withTiming,
-  withRepeat,
-} from 'react-native-reanimated';
 import { useFormik } from 'formik';
-import { Colors, Images, Typography, Icon } from '../../../constant/index';
+import { Colors, Images, Typography, } from '../../../constant/index';
 import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
@@ -112,8 +104,7 @@ const Login: FC = () => {
         contentContainerStyle={[
           loginStyles.scrollContent,
           {
-            paddingTop: insets.top + 16,
-            paddingBottom: Math.max(insets.bottom, 16),
+            paddingBottom: Math.max(insets.bottom, 10),
           },
         ]}
         keyboardShouldPersistTaps="handled"

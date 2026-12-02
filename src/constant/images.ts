@@ -10,7 +10,9 @@ const Images = {
   ic_loader:require('../assets/animation/loader.json'),
   ic_google:require('../assets/icons/google.png'),
   ic_facbook:require('../assets/icons/fb.png'),
-  ic_apple:require('../assets/icons/apple.png')
+  ic_apple:require('../assets/icons/apple.png'),
+  ic_user:require('../assets/icons/man.png'),
+  ic_serach:require('../assets/icons/search.png'),
 };
 
 export default Images;

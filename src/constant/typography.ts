@@ -58,25 +58,25 @@ const Typography = StyleSheet.create({
 
   BodyRegular16: {
     fontFamily: Fonts.Interreguglar,
-    fontSize: wp(4),
+    fontSize: wp(5.5),
     lineHeight: 24,
   },
 
   BodyRegular15: {
     fontFamily: Fonts.Interreguglar,
-    fontSize: wp(3.8),
+    fontSize: wp(4.5),
     lineHeight: 22,
   },
 
   BodyRegular14: {
     fontFamily: Fonts.Interreguglar,
-    fontSize: wp(3.5),
+    fontSize: wp(4),
     lineHeight: 22,
   },
 
   BodyRegular13: {
     fontFamily: Fonts.Interreguglar,
-    fontSize: wp(3.3),
+    fontSize: wp(3.5),
     lineHeight: 20,
   },
 
@@ -120,19 +120,19 @@ const Typography = StyleSheet.create({
 
   Body24Regular16: {
     fontFamily: Fonts.Inter24regular,
-    fontSize: wp(3.5),
+    fontSize: wp(5),
     lineHeight: 20,
   },
 
   Body24Regular14: {
     fontFamily: Fonts.Inter24regular,
-    fontSize: wp(3.2),
+    fontSize: wp(4.5),
     lineHeight: 22,
   },
 
   Body24Regular13: {
     fontFamily: Fonts.Inter24regular,
-    fontSize: wp(3.3),
+    fontSize: wp(4),
     lineHeight: 20,
   },
 

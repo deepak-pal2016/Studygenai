@@ -155,3 +155,26 @@
 //        │
 //        └── App Check
 //               └── Security
+
+//Development roadmap
+// 1. Project Foundation
+   
+//    React Native setup, folder structure, navigation, reusable components, theme and fonts.
+// 2. Firebase Integration
+   
+//    Authentication, Firestore, Storage, Analytics, Crashlytics, FCM and App Check.
+// 3. UI Development
+   
+//    Tumhare shared design ke according all screens, responsive layouts and animations.
+// 4. AI Learning Features
+   
+//    Gemini Chat, PDF Summary, Quiz Generator, Flashcards, Study Planner and Doubt Solver.
+// 5. AI Agent Development
+   
+//    Agent orchestration, tool calling, memory, multi-step tasks and personalized recommendations.
+// 6. AI Career Agent
+   
+//    Resume upload, resume analysis, job search, job matching, apply workflow and application tracking.
+// 7. Testing & Production
+   
+//    Security, performance, Android/iOS testing and release preparation.

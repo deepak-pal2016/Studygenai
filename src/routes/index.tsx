@@ -18,7 +18,7 @@ const Routes: FC = () => {
   if (isLoggedIn === undefined || isLoggedIn === 'null') return <></>;
   return (
     <NavigationContainer ref={navigationRef}>
-      <StatusBar barStyle={'default'} backgroundColor={Colors.PRIMARY[100]} />
+      <StatusBar barStyle={'dark-content'} backgroundColor={Colors.PRIMARY[100]} />
       <SafeAreaView style={{ flex: 1 }}>
         <Stack.Navigator screenOptions={{ headerShown: false }}>
           {isLoggedIn ? (
