@@ -12,8 +12,9 @@ const dashbaordStyles = StyleSheet.create({
   },
 
   userdetilview: {
+    flex:1,
     width: wp(100),
-    height: hp(21),
+    height: hp(22),
     paddingHorizontal: wp(7),
     paddingTop: hp(0),
     elevation: 5,
