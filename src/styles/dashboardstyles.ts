@@ -31,6 +31,7 @@ const dashbaordStyles = StyleSheet.create({
     color: Colors.COMMON[100],
     ...Typography.ExtraBold18,
     letterSpacing: 1,
+    fontWeight: '800',
   },
 
   subheading: {

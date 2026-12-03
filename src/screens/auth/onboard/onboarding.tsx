@@ -175,7 +175,7 @@ const Onboarding: FC = () => {
         title={activeindex === list.length - 1 ? 'Get Started' : 'Next'}
         titleStyle={{
           color: Colors.COMMON[100],
-          ...Typography.BodyRegular16,
+          ...Typography.Body24Regular13,
           fontWeight: '800',
         }}
         onPress={handlenext}

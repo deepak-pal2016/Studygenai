@@ -1,5 +1,6 @@
+/* eslint-disable react-native/no-inline-styles */
 import React, { FC, useState } from 'react';
-import { Image, View } from 'react-native';
+import { Image, View, ScrollView } from 'react-native';
 import dashbaordStyles from '../../../styles/dashboardstyles';
 import LinearGradient from 'react-native-linear-gradient';
 import { Colors, Images, Typography } from '../../../constant';
@@ -8,7 +9,12 @@ import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from '../../../constant/dimenstions';
-import { MessageCircle } from 'lucide-react-native';
+import {
+  MessageCircleCode,
+  Sparkles,
+  BrainCogIcon,
+  FileText,
+} from 'lucide-react-native';
 
 interface Category {
   title: string;
@@ -22,25 +28,37 @@ const Dashboard: FC = () => {
     {
       title: 'Chat With AI',
       subtitle: 'Ask anything',
-      caticon: Images.ic_aiquiz,
+      caticon: (
+        <MessageCircleCode
+          size={25}
+          color={Colors.COMMON[100]}
+          strokeWidth={2}
+        />
+      ),
       screen: 'AIChat',
     },
     {
       title: 'Summerize',
       subtitle: 'Documents',
-      caticon: <MessageCircle size={30} color="#F17601" strokeWidth={2} />,
+      caticon: (
+        <FileText size={25} color={Colors.COMMON[100]} strokeWidth={2} />
+      ),
       screen: 'AIChat',
     },
     {
       title: 'Generate Quiz',
       subtitle: 'Test your knowledge',
-      caticon: Images.ic_aiquiz,
+      caticon: (
+        <Sparkles size={25} color={Colors.COMMON[100]} strokeWidth={2} />
+      ),
       screen: 'AIQuiz',
     },
     {
       title: 'Study Planner',
       subtitle: 'Plan your learning',
-      caticon: Images.ic_aiquiz,
+      caticon: (
+        <FileText size={15} color={Colors.COMMON[100]} strokeWidth={2} />
+      ),
       screen: 'StudyPlanner',
     },
   ]);
@@ -48,12 +66,12 @@ const Dashboard: FC = () => {
     <View style={dashbaordStyles.container}>
       <LinearGradient
         colors={[
-          Colors.SECONDARY[100],
-          Colors.SECONDARY[200],
           Colors.SECONDARY[300],
+          Colors.SECONDARY[200],
+          Colors.SECONDARY[100],
         ]}
         start={{ x: 0.1, y: 0 }}
-        end={{ x: 0, y: 1 }}
+        end={{ x: 0.9, y: 0.2 }}
         style={dashbaordStyles.userdetilview}
       >
         {/* Header */}
@@ -85,25 +103,28 @@ const Dashboard: FC = () => {
             keyboardType="default"
           />
         </View>
-        <View
+        <ScrollView
           style={{
             flex: 1,
-            backgroundColor: Colors.COMMON[100],
-            alignSelf: 'center',
             width: wp(100),
+            alignSelf: 'center',
             marginTop: hp(10),
+            backgroundColor: Colors.COMMON[100],
+            borderTopLeftRadius: 25,
+            borderTopRightRadius: 25,
+          }}
+          contentContainerStyle={{
             flexDirection: 'row',
             flexWrap: 'wrap',
             justifyContent: 'space-evenly',
             alignContent: 'flex-start',
-            borderTopLeftRadius: 25,
-            borderTopRightRadius: 25,
+            paddingBottom: hp(5),
           }}
+          showsVerticalScrollIndicator={false}
         >
           {category.map((item, index) => (
             <View
               key={index}
-              // key={item.screen}
               style={{
                 width: wp(42),
                 height: hp(15),
@@ -120,7 +141,20 @@ const Dashboard: FC = () => {
                 paddingHorizontal: wp(7),
               }}
             >
-              {item?.caticon}
+              <View
+                style={{
+                  width: wp(11),
+                  height: wp(11),
+                  borderRadius: wp(5.6),
+                  backgroundColor: Colors.SECONDARY[100],
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  margin: 5,
+                }}
+              >
+                {item?.caticon}
+              </View>
+
               <TextView
                 style={{
                   color: Colors.COMMON[200],
@@ -131,6 +165,7 @@ const Dashboard: FC = () => {
               >
                 {item.title}
               </TextView>
+
               <TextView
                 style={{
                   color: Colors.TEXT[300],
@@ -143,7 +178,27 @@ const Dashboard: FC = () => {
               </TextView>
             </View>
           ))}
-        </View>
+
+          {/* Recent Tasks */}
+          <View
+            style={{
+              width: wp(90),
+              minHeight: hp(15),
+              marginTop: hp(3),
+              alignSelf: 'center',
+            }}
+          >
+            <TextView
+              style={{
+                color: Colors.COMMON[200],
+                ...Typography.ExtraBold16,
+                fontWeight: 'bold',
+              }}
+            >
+              Recent Tasks
+            </TextView>
+          </View>
+        </ScrollView>
       </LinearGradient>
     </View>
   );
