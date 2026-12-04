@@ -7,7 +7,7 @@ import {
   ScrollView,
 } from 'react-native';
 import { useFormik } from 'formik';
-import { Colors, Images, Typography, } from '../../../constant/index';
+import { Colors, Images, Typography } from '../../../constant/index';
 import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
@@ -24,7 +24,7 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { AuthStackProps } from '../../../@types';
 import { useNavigation } from '@react-navigation/native';
 import { signinSchema } from '../../../helpers/validation';
-import { userLogin } from '../../../services/authservice';
+import { userLogin, googleLogin } from '../../../services/authservice';
 import { showToast } from '../../../utils/messages';
 import Loader from '../../../components/CommonLoader/commonLoader';
 import { UserDataContext } from '../../../context/userDataContext';
@@ -92,6 +92,40 @@ const Login: FC = () => {
     },
   });
 
+  const handlleGoogleLogin = async () => {
+    try {
+       setLoading(true);
+      const result = await googleLogin();
+      console.log('google login result', result);
+      if (result && result.uid) {
+        localstorage.save('@user', result);
+        localstorage.save('@login', true);
+        setIsLoggedIn(true);
+        setUserData(result);
+        showToast({
+          type: 'success',
+          title: 'Login Success',
+          message: 'Facebook login sucessfully..',
+        });
+      } else {
+        showToast({
+          type: 'error',
+          title: 'Login failed',
+          message: 'Sorry please try again..',
+        });
+      }
+    } catch (err: any) {
+      console.log('google login error', err);
+      showToast({
+        type: 'error',
+        title: 'Login failed',
+        message: 'error in login',
+      });
+    }finally{
+      setLoading(false);
+    }
+  };
+
   return (
     <View
       style={[
@@ -113,7 +147,7 @@ const Login: FC = () => {
         <View
           style={{
             alignSelf: 'flex-start',
-            padding: hp(5),
+            padding: hp(2),
             top: hp(6),
             flexDirection: 'column',
             rowGap: 4,
@@ -121,7 +155,7 @@ const Login: FC = () => {
         >
           <TextView style={loginStyles.aitext}>Welcome Back</TextView>
           <TextView
-            style={{ color: Colors.TEXT[300], ...Typography.Body24Regular16 }}
+            style={{ color: Colors.TEXT[300], ...Typography.Body24Regular13 }}
           >
             Sign in to continue your learing journey.
           </TextView>
@@ -170,19 +204,20 @@ const Login: FC = () => {
             <DividerWithText title="or" />
           </View>
 
-          <View style={{ top: hp(5) }}>
+          <View style={{ margin: hp(5) }}>
             <TouchableOpacity
+              onPress={handlleGoogleLogin}
               activeOpacity={0.6}
               style={loginStyles.gogglebutton}
             >
               <Image
                 source={Images.ic_google}
-                style={{ width: wp(7), height: hp(7), resizeMode: 'contain' }}
+                style={{ width: wp(5), height: hp(5), resizeMode: 'contain' }}
               />
               <TextView
                 style={{
                   color: Colors.TEXT[300],
-                  ...Typography.Body24Regular16,
+                  ...Typography.Body24Regular13,
                   left: hp(2),
                 }}
               >
@@ -196,12 +231,12 @@ const Login: FC = () => {
             >
               <Image
                 source={Images.ic_apple}
-                style={{ width: wp(7), height: hp(7), resizeMode: 'contain' }}
+                style={{ width: wp(5), height: hp(5), resizeMode: 'contain' }}
               />
               <TextView
                 style={{
                   color: Colors.TEXT[300],
-                  ...Typography.Body24Regular16,
+                  ...Typography.Body24Regular13,
                   left: hp(2),
                 }}
               >

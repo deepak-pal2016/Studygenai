@@ -1,4 +1,5 @@
 import 'react-native-gesture-handler';
+import './src/config/googlesignin'
 import { NavigationContainer } from '@react-navigation/native';
 import { FC } from 'react';
 import { StyleSheet } from 'react-native';

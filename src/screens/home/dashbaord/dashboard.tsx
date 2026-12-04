@@ -1,5 +1,5 @@
 /* eslint-disable react-native/no-inline-styles */
-import React, { FC, useState } from 'react';
+import React, { FC, useContext, useState } from 'react';
 import { Image, View, ScrollView } from 'react-native';
 import dashbaordStyles from '../../../styles/dashboardstyles';
 import LinearGradient from 'react-native-linear-gradient';
@@ -15,6 +15,7 @@ import {
   BrainCogIcon,
   FileText,
 } from 'lucide-react-native';
+import { UserDataContext } from '../../../context/userDataContext';
 
 interface Category {
   title: string;
@@ -24,6 +25,9 @@ interface Category {
 }
 
 const Dashboard: FC = () => {
+  const { userData } = useContext(UserDataContext);
+  console.log('user info ', userData);
+
   const [category, setCategory] = useState<Category[]>([
     {
       title: 'Chat With AI',

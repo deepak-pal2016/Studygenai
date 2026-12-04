@@ -12,7 +12,20 @@
           "package_name": "com.studygenieai"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "1026721867988-kjonfhqcda2neivn51sp3qkad3tdmo7n.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.studygenieai",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "1026721867988-525bfmq5fhnot86fn4kfe49osuurcfve.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyDmLjlemzrLJNtpiyOS3N3bccC2p-qqW48"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1026721867988-525bfmq5fhnot86fn4kfe49osuurcfve.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

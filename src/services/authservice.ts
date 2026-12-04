@@ -5,6 +5,8 @@ import {
   signOut,
   sendPasswordResetEmail,
   onAuthStateChanged,
+  GoogleAuthProvider,
+  signInWithCredential,
 } from '@react-native-firebase/auth';
 import {
   getFirestore,
@@ -14,6 +16,10 @@ import {
   getDoc,
   serverTimestamp,
 } from '@react-native-firebase/firestore';
+import {
+  GoogleSignin,
+  isSuccessResponse,
+} from '@react-native-google-signin/google-signin';
 
 const auth = getAuth();
 const db = getFirestore();
@@ -65,4 +71,32 @@ const userLogin = async (data: any) => {
   }
 };
 
-export { registerUser, userLogin };
+const googleLogin = async () => {
+  try {
+    await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
+    const response = await GoogleSignin.signIn();
+    if (!isSuccessResponse(response)) {
+      return null;
+    }
+
+    const idToken = response?.data?.idToken;
+    if (!idToken) {
+      throw new Error('Google Sign in faiiled id token not recieved..');
+    }
+
+    const googleCredentials = GoogleAuthProvider.credential(idToken);
+    const userCredentials = await signInWithCredential(auth, googleCredentials);
+    const user = userCredentials.user;
+    return {
+      uid: user?.uid,
+      name: user?.displayName,
+      email: user?.email,
+      photo: user?.photoURL,
+    };
+  } catch (err: any) {
+    console.log('get err in google login', err);
+    throw err;
+  }
+};
+
+export { registerUser, userLogin, googleLogin };
