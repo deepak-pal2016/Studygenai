@@ -1,6 +1,12 @@
 /* eslint-disable react-native/no-inline-styles */
-import React, { FC, useContext, useState } from 'react';
-import { Image, View, ScrollView } from 'react-native';
+import React, { FC, useContext, useState, useRef } from 'react';
+import {
+  Image,
+  View,
+  ScrollView,
+  TouchableOpacity,
+  Animated,
+} from 'react-native';
 import dashbaordStyles from '../../../styles/dashboardstyles';
 import LinearGradient from 'react-native-linear-gradient';
 import { Colors, Images, Typography } from '../../../constant';
@@ -16,18 +22,27 @@ import {
   FileText,
 } from 'lucide-react-native';
 import { UserDataContext } from '../../../context/userDataContext';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { HomeStackProps } from '../../../@types';
+import { useNavigation } from '@react-navigation/native';
+
+type DashboardNavigationProp = NativeStackNavigationProp<
+  HomeStackProps,
+  'Dashboard'
+>;
 
 interface Category {
   title: string;
   subtitle: string;
   caticon: any;
-  screen: string;
+  screen: keyof HomeStackProps;
+  backcolor?: string;
 }
 
 const Dashboard: FC = () => {
   const { userData } = useContext(UserDataContext);
-  console.log('user info ', userData);
-
+  const navigation = useNavigation<DashboardNavigationProp>();
+  const activeeScale = useRef(new Animated.Value(1)).current;
   const [category, setCategory] = useState<Category[]>([
     {
       title: 'Chat With AI',
@@ -39,7 +54,8 @@ const Dashboard: FC = () => {
           strokeWidth={2}
         />
       ),
-      screen: 'AIChat',
+      screen: 'Aiasistant',
+      backcolor: Colors.SECONDARY[100],
     },
     {
       title: 'Summerize',
@@ -47,7 +63,8 @@ const Dashboard: FC = () => {
       caticon: (
         <FileText size={25} color={Colors.COMMON[100]} strokeWidth={2} />
       ),
-      screen: 'AIChat',
+      screen: 'SummerizeDocument',
+      backcolor: Colors.PRIMARY[100],
     },
     {
       title: 'Generate Quiz',
@@ -55,7 +72,8 @@ const Dashboard: FC = () => {
       caticon: (
         <Sparkles size={25} color={Colors.COMMON[100]} strokeWidth={2} />
       ),
-      screen: 'AIQuiz',
+      screen: 'Aiasistant',
+      backcolor: Colors.SUCCESS[200],
     },
     {
       title: 'Study Planner',
@@ -63,9 +81,24 @@ const Dashboard: FC = () => {
       caticon: (
         <FileText size={15} color={Colors.COMMON[100]} strokeWidth={2} />
       ),
-      screen: 'StudyPlanner',
+      screen: 'Aiasistant',
+      backcolor: Colors.WARNING[200],
     },
   ]);
+
+  const onPressIn = () => {
+    Animated.spring(activeeScale, {
+      toValue: 0.49,
+      useNativeDriver: true,
+    }).start();
+  };
+
+  const onPressout = () => {
+    Animated.spring(activeeScale, {
+      toValue: 1,
+      useNativeDriver: true,
+    }).start();
+  };
   return (
     <View style={dashbaordStyles.container}>
       <LinearGradient
@@ -81,12 +114,26 @@ const Dashboard: FC = () => {
         {/* Header */}
         <View style={dashbaordStyles.header}>
           <View>
-            <TextView style={dashbaordStyles.heading}>Hello, Deepak</TextView>
+            <TextView style={dashbaordStyles.heading}>
+              Hello, {userData?.name || 'User'}{' '}
+            </TextView>
             <TextView style={dashbaordStyles.subheading}>
               Keep Learning, Keep Growing!
             </TextView>
           </View>
-          <Image source={Images.ic_user} style={dashbaordStyles.userImage} />
+          <View style={dashbaordStyles.userImage}>
+            <Image
+              source={
+                userData?.photo ? { uri: userData.photo } : Images.ic_user
+              }
+              style={{
+                width: wp(13.6),
+                height: hp(6.2),
+                resizeMode: 'contain',
+                borderRadius: 50,
+              }}
+            />
+          </View>
         </View>
 
         {/* Search Input */}
@@ -108,15 +155,7 @@ const Dashboard: FC = () => {
           />
         </View>
         <ScrollView
-          style={{
-            flex: 1,
-            width: wp(100),
-            alignSelf: 'center',
-            marginTop: hp(10),
-            backgroundColor: Colors.COMMON[100],
-            borderTopLeftRadius: 25,
-            borderTopRightRadius: 25,
-          }}
+          style={dashbaordStyles.categoryListContainer}
           contentContainerStyle={{
             flexDirection: 'row',
             flexWrap: 'wrap',
@@ -127,60 +166,44 @@ const Dashboard: FC = () => {
           showsVerticalScrollIndicator={false}
         >
           {category.map((item, index) => (
-            <View
-              key={index}
-              style={{
-                width: wp(42),
-                height: hp(15),
-                backgroundColor: Colors.COMMON[100],
-                marginTop: hp(3),
-                borderRadius: 15,
-                alignItems: 'flex-start',
-                justifyContent: 'center',
-                elevation: 5,
-                shadowColor: Colors.SECONDARY[100],
-                shadowOffset: { width: 0, height: 2 },
-                shadowOpacity: 0.25,
-                shadowRadius: 3.84,
-                paddingHorizontal: wp(7),
-              }}
-            >
-              <View
-                style={{
-                  width: wp(11),
-                  height: wp(11),
-                  borderRadius: wp(5.6),
-                  backgroundColor: Colors.SECONDARY[100],
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  margin: 5,
-                }}
+            <Animated.View key={index} style={{ transform: [{ scale: activeeScale }] }}>
+              <TouchableOpacity onPressIn={onPressIn} onPressOut={onPressout}
+                activeOpacity={0.9}
+                key={index}
+                style={[dashbaordStyles.categoryContainer]}
+                onPress={() => navigation.navigate(item.screen)}
               >
-                {item?.caticon}
-              </View>
+                <View
+                  style={[
+                    dashbaordStyles.categoryIconContainer,
+                    { backgroundColor: item.backcolor },
+                  ]}
+                >
+                  {item?.caticon}
+                </View>
+                <TextView
+                  style={{
+                    color: Colors.COMMON[200],
+                    ...Typography.ExtraBold16,
+                    fontWeight: 'bold',
+                    alignItems: 'flex-start',
+                  }}
+                >
+                  {item.title}
+                </TextView>
 
-              <TextView
-                style={{
-                  color: Colors.COMMON[200],
-                  ...Typography.ExtraBold16,
-                  fontWeight: 'bold',
-                  alignItems: 'flex-start',
-                }}
-              >
-                {item.title}
-              </TextView>
-
-              <TextView
-                style={{
-                  color: Colors.TEXT[300],
-                  ...Typography.Body24Regular12,
-                  fontWeight: 'light',
-                  alignItems: 'flex-start',
-                }}
-              >
-                {item.subtitle}
-              </TextView>
-            </View>
+                <TextView
+                  style={{
+                    color: Colors.TEXT[300],
+                    ...Typography.Body24Regular12,
+                    fontWeight: 'light',
+                    alignItems: 'flex-start',
+                  }}
+                >
+                  {item.subtitle}
+                </TextView>
+              </TouchableOpacity>
+            </Animated.View>
           ))}
 
           {/* Recent Tasks */}

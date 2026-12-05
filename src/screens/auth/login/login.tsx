@@ -1,10 +1,11 @@
-import React, { FC, useContext, useState } from 'react';
+import React, { FC, useContext, useState, useRef } from 'react';
 import {
   View,
   Image,
   TouchableOpacity,
   Pressable,
   ScrollView,
+  Animated,
 } from 'react-native';
 import { useFormik } from 'formik';
 import { Colors, Images, Typography } from '../../../constant/index';
@@ -41,6 +42,8 @@ const Login: FC = () => {
   const insets = useSafeAreaInsets();
   const [loading, setLoading] = useState(false);
   const { setIsLoggedIn, setUserData } = useContext<userData>(UserDataContext);
+  const scale = useRef(new Animated.Value(1)).current;
+  const applescale = useRef(new Animated.Value(1)).current;
 
   const { values, errors, touched, handleSubmit, handleChange } = useFormik({
     validationSchema: signinSchema,
@@ -92,11 +95,39 @@ const Login: FC = () => {
     },
   });
 
+  const onPressIn = () => {
+    Animated.spring(scale, {
+      toValue: 0.94,
+      useNativeDriver: true,
+    }).start();
+  };
+
+  const onPressOut = () => {
+    Animated.spring(scale, {
+      toValue: 1,
+      useNativeDriver: true,
+    }).start();
+  };
+
+  
+   const onPressInapple = () => {
+    Animated.spring(applescale, {
+      toValue: 0.94,
+      useNativeDriver: true,
+    }).start();
+  };
+
+  const onPressOutapple = () => {
+    Animated.spring(applescale, {
+      toValue: 1,
+      useNativeDriver: true,
+    }).start();
+  };
+
   const handlleGoogleLogin = async () => {
     try {
-       setLoading(true);
+      setLoading(true);
       const result = await googleLogin();
-      console.log('google login result', result);
       if (result && result.uid) {
         localstorage.save('@user', result);
         localstorage.save('@login', true);
@@ -121,7 +152,7 @@ const Login: FC = () => {
         title: 'Login failed',
         message: 'error in login',
       });
-    }finally{
+    } finally {
       setLoading(false);
     }
   };
@@ -205,44 +236,52 @@ const Login: FC = () => {
           </View>
 
           <View style={{ margin: hp(5) }}>
-            <TouchableOpacity
-              onPress={handlleGoogleLogin}
-              activeOpacity={0.6}
-              style={loginStyles.gogglebutton}
-            >
-              <Image
-                source={Images.ic_google}
-                style={{ width: wp(5), height: hp(5), resizeMode: 'contain' }}
-              />
-              <TextView
-                style={{
-                  color: Colors.TEXT[300],
-                  ...Typography.Body24Regular13,
-                  left: hp(2),
-                }}
+            <Animated.View style={{ transform: [{ scale: scale }] }}>
+              <TouchableOpacity
+                onPressIn={onPressIn}
+                onPressOut={onPressOut}
+                onPress={handlleGoogleLogin}
+                activeOpacity={0.9}
+                style={loginStyles.gogglebutton}
               >
-                Continue with Google
-              </TextView>
-            </TouchableOpacity>
+                <Image
+                  source={Images.ic_google}
+                  style={{ width: wp(5), height: hp(5), resizeMode: 'contain' }}
+                />
+                <TextView
+                  style={{
+                    color: Colors.TEXT[300],
+                    ...Typography.Body24Regular13,
+                    left: hp(2),
+                  }}
+                >
+                  Continue with Google
+                </TextView>
+              </TouchableOpacity>
+            </Animated.View>
 
-            <TouchableOpacity
-              activeOpacity={0.6}
-              style={loginStyles.gogglebutton}
-            >
-              <Image
-                source={Images.ic_apple}
-                style={{ width: wp(5), height: hp(5), resizeMode: 'contain' }}
-              />
-              <TextView
-                style={{
-                  color: Colors.TEXT[300],
-                  ...Typography.Body24Regular13,
-                  left: hp(2),
-                }}
+            <Animated.View style={{ transform: [{ scale: applescale }] }}>
+              <TouchableOpacity
+                onPressIn={onPressInapple}
+                onPressOut={onPressOutapple}
+                activeOpacity={0.9}
+                style={loginStyles.gogglebutton}
               >
-                Continue with Apple
-              </TextView>
-            </TouchableOpacity>
+                <Image
+                  source={Images.ic_apple}
+                  style={{ width: wp(5), height: hp(5), resizeMode: 'contain' }}
+                />
+                <TextView
+                  style={{
+                    color: Colors.TEXT[300],
+                    ...Typography.Body24Regular13,
+                    left: hp(2),
+                  }}
+                >
+                  Continue with Apple
+                </TextView>
+              </TouchableOpacity>
+            </Animated.View>
             <Pressable
               style={{ padding: 20, flexDirection: 'row', alignSelf: 'center' }}
               onPress={() => navigation.navigate('Register')}

@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import styles from './styles';
 import {Colors} from '../../constant/index';
-import {TextView} from '../../components/index';
+import {TextView} from '../index';
 import LinearGradient from 'react-native-linear-gradient';
 import _ from 'lodash';
 import AnimatedButton from './Animationbutton/animationbutton';

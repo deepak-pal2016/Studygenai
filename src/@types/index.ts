@@ -7,6 +7,6 @@ export type AuthStackProps = {
 
 export type HomeStackProps = {
   Dashboard:undefined;
-  
-
+  Aiasistant:undefined;
+  SummerizeDocument:undefined;
 }
