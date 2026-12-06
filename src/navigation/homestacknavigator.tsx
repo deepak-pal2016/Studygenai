@@ -9,7 +9,7 @@ const Homestacknavigator:FC =() => {
         <>
         <Homestack.Navigator >
             <Homestack.Screen name='Dashboard' component={Dashboard} options={{headerShown:false}} />
-            <Homestack.Screen name='Aiasistant' component={Aiasistant} options={{headerShown:false}} />
+            {/* <Homestack.Screen name='Aiasistant' component={Aiasistant} options={{headerShown:false}} /> */}
             <Homestack.Screen name='SummerizeDocument' component={SummerizeDocument} options={{headerShown:false}} />
         </Homestack.Navigator>
         </>

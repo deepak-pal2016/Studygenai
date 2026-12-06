@@ -197,6 +197,11 @@ const Typography = StyleSheet.create({
     fontSize: wp(4),
     lineHeight: 22,
   },
+   ExtraBold15: {
+    fontFamily: Fonts.Interextrabold,
+    fontSize: wp(3.5),
+    lineHeight: 18,
+  },
 
   /* =====================================================
      CAPTION / SMALL TEXT

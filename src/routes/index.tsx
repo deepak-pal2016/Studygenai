@@ -1,5 +1,5 @@
 import { FC, useContext } from 'react';
-import { AuthstackNavigator, Homestacknavigator } from '../navigation/index';
+import { AuthstackNavigator, BottomTabnavigator } from '../navigation/index';
 import { localstorage } from '../helpers/localstorage';
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
@@ -14,7 +14,6 @@ const Stack = createNativeStackNavigator();
 const Routes: FC = () => {
   const { isLoggedIn } = useContext<userData>(UserDataContext);
 
-
   if (isLoggedIn === undefined || isLoggedIn === 'null') return <></>;
   return (
     <NavigationContainer ref={navigationRef}>
@@ -24,8 +23,8 @@ const Routes: FC = () => {
           {isLoggedIn ? (
             <>
               <Stack.Screen
-                name="Homestacknavigator"
-                component={Homestacknavigator}
+                name="BottomTabnavigator"
+                component={BottomTabnavigator}
               />
             </>
           ) : (
