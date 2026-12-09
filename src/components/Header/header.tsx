@@ -12,9 +12,17 @@ import {
 interface AIHeaderProps {
   onNewChat?: () => void;
   screename?: string;
+  icononline: boolean;
+  threedoticons?:boolean
 }
 
-const Header: React.FC<AIHeaderProps> = ({ onNewChat, screename }) => {
+const Header: React.FC<AIHeaderProps> = ({
+  onNewChat,
+  screename,
+  icononline,
+  threedoticons
+
+}) => {
   const navigation = useNavigation();
 
   return (
@@ -27,33 +35,39 @@ const Header: React.FC<AIHeaderProps> = ({ onNewChat, screename }) => {
           <ArrowLeft size={25} color="#1F2937" strokeWidth={3} />
         </TouchableOpacity>
 
-        <View style={styles.aiIcon}>
-          <Bot size={23} color="#10B981"  strokeWidth={3}/>
-        </View>
+        {icononline && (
+          <View style={styles.aiIcon}>
+            <Bot size={23} color="#10B981" strokeWidth={3} />
+          </View>
+        )}
 
         <View style={styles.titleContainer}>
           <TextView
             style={{
               color: Colors.COMMON[200],
-              ...Typography.Body24Regular13,
+              ...Typography.BodyRegular14,
               fontWeight: '800',
             }}
           >
             {screename}
           </TextView>
-          <TextView
-            style={{
-              color: Colors.SECONDARY[200],
-              ...Typography.Body24Regular12,
-            }}
-          >
-            Online
-          </TextView>
+          {icononline && (
+            <TextView
+              style={{
+                color: Colors.SECONDARY[200],
+                ...Typography.Body24Regular12,
+              }}
+            >
+              Online
+            </TextView>
+          )}
         </View>
 
-        <TouchableOpacity style={styles.newChatButton} onPress={onNewChat}>
-          <EllipsisVertical size={25} color="#374151" strokeWidth={2} />
-        </TouchableOpacity>
+        {threedoticons && (
+          <TouchableOpacity style={styles.newChatButton} onPress={onNewChat}>
+            <EllipsisVertical size={25} color="#374151" strokeWidth={2} />
+          </TouchableOpacity>
+        )}
       </View>
     </View>
   );

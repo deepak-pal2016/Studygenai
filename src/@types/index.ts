@@ -8,9 +8,10 @@ export type AuthStackProps = {
 export type HomeStackProps = {
   Dashboard:undefined;
   // Aiasistant:undefined;
-  SummerizeDocument:undefined;
+  // SummerizeDocument:undefined;
 }
 
 export type TabStackProps ={
   Aiasistant:undefined;
+  SummerizeDocument:undefined;
 }

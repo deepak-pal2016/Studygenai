@@ -57,10 +57,10 @@ const Dashboard: FC = () => {
       caticon: (
         <FileText size={25} color={Colors.COMMON[100]} strokeWidth={2} />
       ),
-      screen: 'Chat',
+      screen: 'SummerizeDocument',
       backcolor: Colors.PRIMARY[100],
     },
-    { 
+    {
       title: 'Generate Quiz',
       subtitle: 'Test your knowledge',
       caticon: (
@@ -80,9 +80,10 @@ const Dashboard: FC = () => {
     },
   ]);
 
-  const activeeScale = useRef<Animated.Value[]>(category?.map(() => new Animated.Value(1))).current;
-  console.log(activeeScale,'===');
-  
+  const activeeScale = useRef<Animated.Value[]>(
+    category?.map(() => new Animated.Value(1)),
+  ).current;
+  console.log(activeeScale, '===');
 
   const onPressIn = (index: any) => {
     Animated.spring(activeeScale[index], {
@@ -252,7 +253,7 @@ const Dashboard: FC = () => {
               style={{
                 flexDirection: 'column',
                 justifyContent: 'space-between',
-                top:hp(1)
+                top: hp(1),
               }}
             >
               <View

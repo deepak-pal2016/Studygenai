@@ -13,13 +13,13 @@ import {
   heightPercentageToDP as hp,
 } from '../constant/dimenstions';
 
-import { Dashboard, Aiasistant } from '../screens/index';
+import { Dashboard, Aiasistant, SummerizeDocument } from '../screens/index';
 import { Colors, Typography } from '../constant';
 
 export type BottomTabParamList = {
   Home: undefined;
   Chat: undefined;
-  Docs: undefined;
+  SummerizeDocument: undefined;
   Quiz: undefined;
   Career: undefined;
   Profile: undefined;
@@ -64,7 +64,7 @@ const BottomTabnavigator: FC = () => {
               return <House {...iconProps} />;
             case 'Chat':
               return <MessageCircle {...iconProps} />;
-            case 'Docs':
+            case 'SummerizeDocument':
               return <FileText {...iconProps} />;
             case 'Quiz':
               return <CircleHelp {...iconProps} />;
@@ -80,7 +80,7 @@ const BottomTabnavigator: FC = () => {
     >
       <Tab.Screen name="Home" component={Dashboard} />
       <Tab.Screen name="Chat" component={Aiasistant} />
-      <Tab.Screen name="Docs" component={Dashboard} />
+      <Tab.Screen name="SummerizeDocument" component={SummerizeDocument} />
       <Tab.Screen name="Quiz" component={Dashboard} />
       <Tab.Screen name="Career" component={Dashboard} />
       <Tab.Screen name="Profile" component={Dashboard} />
